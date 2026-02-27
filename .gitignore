@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+coverage/
+.turbo/
+.vscode/
+.DS_Store
+.env
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+data/
+*.sqlite
+*.db
+*.db-journal
+*.log

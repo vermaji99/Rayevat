@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rayeva AI Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: linear-gradient(135deg, #0b132b 0%, #1f4037 100%);
+      --surface: rgba(255,255,255,0.08);
+      --text: #e5f7ef;
+      --muted: #9fb7ad;
+      --primary: #22c55e;
+      --primary-strong: #16a34a;
+      --card-border: rgba(255,255,255,0.18);
+      --code-bg: #0b1220;
+      --stat-bg: rgba(34,197,94,0.12);
+      --stat-bd: rgba(34,197,94,0.35);
+    }
+    [data-theme="light"] {
+      --bg: linear-gradient(135deg, #f0fdf4 0%, #e0f2f1 100%);
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #334155;
+      --primary: #0e5e2f;
+      --primary-strong: #0b4c25;
+      --card-border: #e5e7eb;
+      --code-bg: #0b1220;
+      --stat-bg: #ecfdf5;
+      --stat-bd: #d1fae5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; min-height:100vh; background: var(--bg); color: var(--text); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 28px; }
+    header { position: sticky; top: 0; z-index: 50; display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; padding: 12px 28px 8px; backdrop-filter: blur(10px); width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+    h1 { font-weight: 800; letter-spacing: 0.3px; margin:0; line-height: 1.1; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .brand-mark { width: 12px; height: 12px; border-radius: 50%; background: conic-gradient(from 45deg, #34d399, #22c55e, #06b6d4); box-shadow: 0 0 12px rgba(52,211,153,0.8); }
+    .navbar { display:flex; align-items:center; gap:10px; }
+    .nav-links { display:flex; align-items:center; gap:10px; flex-wrap: nowrap; overflow-x: auto; padding: 6px 8px; border-radius: 12px; }
+    .nav-links::-webkit-scrollbar { height: 6px; }
+    .nav-links::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 999px; }
+    .nav-pill { white-space: nowrap; color: var(--text); opacity:0.9; text-decoration:none; font-weight:700; padding:8px 12px; border-radius:12px; border:1px solid var(--card-border); background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); transition: all .2s ease; position: relative; }
+    .nav-pill:hover { opacity:1; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,0.22); }
+    .nav-pill.active { border-color: rgba(34,197,94,0.8); box-shadow: 0 0 0 3px rgba(34,197,94,0.2) inset; }
+    .nav-pill::after { content:''; position:absolute; left:12px; right:12px; bottom:6px; height:2px; background: linear-gradient(90deg, #22c55e, #06b6d4); opacity:0; transform: scaleX(0); transform-origin: left; transition: all .25s ease; }
+    .nav-pill.active::after { opacity:1; transform: scaleX(1); }
+    .card { background: var(--surface); border:1px solid var(--card-border); border-radius:16px; padding:18px; margin-bottom:18px; backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: transform .2s ease, box-shadow .2s ease; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(0,0,0,0.25); }
+    .grid { display:grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .btn { background: var(--primary); color:#fff; border:0; border-radius:10px; padding:10px 14px; cursor:pointer; transition: transform .1s ease, background .2s ease; }
+    .btn:hover { background: var(--primary-strong); }
+    .btn:active { transform: scale(0.98); }
+    .btn.secondary { background:#1f2937; }
+    label { display:block; font-weight:600; margin:8px 0 6px; color: var(--muted); }
+    input, textarea { width:100%; padding:12px; color: var(--text); background: rgba(255,255,255,0.06); border:1px solid var(--card-border); border-radius:10px; outline:none; transition: box-shadow .2s ease, border-color .2s ease; }
+    input:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(34,197,94,0.25); border-color: var(--primary); }
+    .json { white-space:pre-wrap; font-size:12px; background: var(--code-bg); color:#d1f7c4; padding:12px; border-radius:10px; overflow:auto; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .stat { background: var(--stat-bg); border:1px solid var(--stat-bd); color: var(--text); padding:12px; border-radius:10px; text-align:center; animation: glow 2.5s infinite alternate ease-in-out; }
+    .error { color:#fecaca; }
+    .theme-toggle { display:inline-flex; align-items:center; gap:6px; background: rgba(255,255,255,0.08); border:1px solid var(--card-border); padding:8px 12px; border-radius:10px; cursor:pointer; }
+    .menu-toggle { display:none; background: var(--surface); border:1px solid var(--card-border); padding:8px 12px; border-radius:10px; color: var(--text); }
+    @media (max-width: 880px) {
+      .menu-toggle { display:inline-flex; }
+      .nav-links { position: absolute; top: 64px; left: 20px; right: 20px; background: var(--surface); border:1px solid var(--card-border); padding: 12px; border-radius: 12px; display:none; flex-wrap: wrap; }
+      .nav-links.open { display:flex; }
+    }
+    @keyframes glow { from { box-shadow: 0 0 0 rgba(34,197,94,0.0); } to { box-shadow: 0 0 18px rgba(34,197,94,0.35);} }
+  </style>
+</head>
+<body data-theme="light">
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <h1>Rayeva AI Systems</h1>
+      </div>
+      <nav class="navbar">
+        <button id="menuToggle" class="menu-toggle" aria-label="Toggle menu">☰</button>
+        <div class="nav-links" id="navLinks">
+          <a href="#/dashboard" class="nav-pill">Dashboard</a>
+          <a href="#/module1" class="nav-pill">Category &amp; Tags</a>
+          <a href="#/module2" class="nav-pill">B2B Proposals</a>
+          <a href="#/module3" class="nav-pill">Impact Reports</a>
+          <a href="#/module4" class="nav-pill">WhatsApp Support</a>
+          <a href="#/logs" class="nav-pill">Logs</a>
+        </div>
+      </nav>
+      <button id="themeToggle" class="theme-toggle" title="Toggle theme">Theme</button>
+    </header>
+    <div id="root"></div>
+  </div>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
